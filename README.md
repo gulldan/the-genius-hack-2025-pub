@@ -2,20 +2,15 @@
 
 # KvadricepsHub · Volunteer shifts
 
-A volunteer can find an event, choose a role and sign up for a particular shift. The organizer sees who has a place and who is waiting. On the day of the event, the coordinator records arrivals, departures and hours worked.
+Volunteers choose an event, a role and a shift. At this family festival, there’s one spot left for the morning games. The 1 pm shift is full, with two people on the waiting list.
 
-We built this prototype for **The Genius Hack 2025** as Team Kvadriceps (Max and Rustam). The interface is in Russian.
+![Russian shift selector for a festival host. Seven of eight places are taken in the morning, all six in the afternoon and two of four in the evening.](docs/preview/shifts.png)
 
-[Presentation · PDF](pres.pdf) · [Slide outline · English](docs/deck.md) · [Route tests](tests/routes.test.ts)
+*The event page uses a local demo database with fictional sign-ups. The interface is in Russian.*
 
-## What happens when a shift fills up?
+If the organizer cancels a confirmed place, the [first person on that shift’s waiting list](src/lib/applications.ts#L64-L90) gets it. On the day, [coordinators](src/routes/checkin.ts#L34-L135) record arrivals, departures and hours worked.
 
-Imagine two volunteers applying for the last place on a shift with automatic approval.
-
-1. The first volunteer filters [events](src/routes/events.ts) by location, date or skills and chooses a role and shift. The [application handler](src/routes/events.ts#L319-L349) counts confirmed places and approves the application.
-2. The second volunteer joins the waiting list. For a shift with spaces left and manual approval, the application would instead stay pending.
-3. If the [organizer](src/routes/organizer.ts#L581-L648) withdraws the first approval, the [waiting list logic](src/lib/applications.ts#L64-L90) checks the capacity again and approves the earliest waiting application for that shift.
-4. The [coordinator’s screen](src/routes/checkin.ts#L34-L135) tracks attendance. Volunteers can also check in with a QR code.
+Max and Rustam built this prototype as Team Kvadriceps for **The Genius Hack 2025**.
 
 ## Try a fresh demo
 
@@ -40,3 +35,5 @@ Open [the event list](http://localhost:3000/events) and select an event to see t
 ## How it fits together
 
 [Bun and Elysia](src/server.ts) handle requests. [Eta templates](src/views/) render the HTML, htmx updates parts of the page and Tailwind supplies the styles. The [database schema](src/sql/ddl.sql) connects events to roles and shifts, then links each application to its attendance record.
+
+[Presentation · PDF](pres.pdf) · [Slide outline · English](docs/deck.md) · [Route tests](tests/routes.test.ts)
